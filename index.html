@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حب حياتي</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa; /* لون هادي وكول */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 350px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { color: #333; font-size: 1.5rem; margin-bottom: 1rem; line-height: 1.4; }
+        p { color: #777; font-size: 0.9rem; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 25px;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4b6e;
+            color: white;
+            z-index: 20;
+        }
+
+        #noBtn {
+            background-color: #e9ecef;
+            color: #666;
+            position: absolute; /* عشان يتحرك بحرية */
+        }
+
+        img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .success-content img {
+            max-width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="content">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bm9qZ3h5eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNwSULPk77/giphy.gif" alt="لطيف">
+        <h1 id="question">يا كوزموزي.. يا قلبي.. <br> هل تقبل تكون الفالنتين تبعي للأبد؟</h1>
+        <p id="subtext">لا تحاول تضغط "لا" 😉</p>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">أكيد! ❤️</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function moveButton() {
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('container');
+        
+        // حساب حدود الحاوية عشان الزر ما يطلع برا
+        const containerRect = container.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const maxX = containerRect.width - btnRect.width;
+        const maxY = containerRect.height - btnRect.height;
+
+        // توليد إحداثيات عشوائية داخل الحاوية
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+        
+        // تغيير الكلام بشكل بسيط ومو كرنج
+        const phrases = ["لأ!", "تحلم", "انسى", "ما تقدر", "حاول مرة ثانية"];
+        noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+    }
+
+    function celebrate() {
+        // تأثير الكونفيتي (القصاصات الملونة)
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#ff4b6e', '#000000', '#ffffff']
+        });
+
+        document.getElementById('content').innerHTML = `
+            <div class="success-content">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6bjR4dzR4N3R4N3R4N3R4N3R4N3R4N3R4N3R4N3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif">
+                <h1 style="color: #ff4b6e">كنت عارف! ❤️</h1>
+                <p>أحبك أكثر شيء في العالم!</p>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
